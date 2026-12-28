@@ -51,3 +51,6 @@ form.f{margin:16px 0}form.f .g{gap:16px;--w:200px}td input,td select,td textarea
 @media(max-width:560px){#toast{top:auto;bottom:16px;left:16px}}
 summary{flex-wrap:wrap;gap:2px 6px}summary .st{white-space:normal}
 .hero h1{color:#fff}.hero p{color:#efe4cd}
+.top{background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}.top a.wm{display:block;padding:4px 0}.wm img{display:block;height:44px;width:auto;max-width:100%}
+.top select,.top #mb{background:#fff;color:var(--navy);border:1px solid var(--mut)}
+@media(max-width:560px){.wm img{height:36px}}
