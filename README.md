@@ -15,14 +15,14 @@ Preview website for Swetark InvestorSphere, the investor connectivity platform o
 
 ## Where data is kept
 
-There is no server or database. Entries are saved in the visitor's own browser (`localStorage`) and reach no one else. Do not enter confidential or personal information. The roles under "View as" are for viewing the design and are not security controls.
+- Registrations and requests from the website forms are saved in the InvestorSphere Supabase project. Visitors can add an entry but cannot read any. Only team members with two-step sign-in can read them.
+- Know Yourself answers, calendar dates and Team desk records stay in the visitor's own browser.
+- This is a preview: use sample details, not real personal or financial information. The roles under "View as" are for viewing the design and are not security controls.
 
 ## Files
 
-- `index.html`: page shell
-- `styles.css`: design, using navy `#16264c`, sandal `#e9d6b1` and orange `#f58a1f`
-- `app.js`: all screens and behaviour
-
-## Run it
-
-Open `index.html` in a browser. To host it, serve the folder as a static site, for example with GitHub Pages from the `main` branch.
+- `index.html`, `app.js`: the website
+- `account.html`, `account.js`: sign-in and the team inbox
+- `config.js`: Supabase address and publishable key (public by design; never add a secret key)
+- `styles.css`: the design
+- `logo-on-dark.png`, `logo-on-light.png`, `favicon.png`: logo versions
