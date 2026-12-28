@@ -15,7 +15,9 @@ Preview website for Swetark InvestorSphere, the investor connectivity platform o
 
 ## Where data is kept
 
-- Registrations and requests from the website forms are saved in the InvestorSphere Supabase project. Visitors can add an entry but cannot read any. Only team members who sign in can read them. Two-step sign-in is a setting (`require_two_step` in `app_settings`); turn it on before collecting real details.
+- Only the home page is public. Other pages open after sign-up or sign-in.
+- Accounts, investor profiles, requests and replies are saved in the InvestorSphere Supabase project. Database rules let each person read only their own; team members can read all. The page lock itself is for navigation, since this code is public; the database rules protect the data.
+- `app_settings` holds the switches: `registration_open`, `require_two_step`, `web_forms_open`. Turn two-step sign-in and email confirmation on before collecting real details.
 - Know Yourself answers, calendar dates and Team desk records stay in the visitor's own browser.
 - This is a preview: use sample details, not real personal or financial information. The roles under "View as" are for viewing the design and are not security controls.
 
