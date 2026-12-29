@@ -6,14 +6,25 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.png?v=12">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
-<style>.gatebox{min-height:calc(100vh - 100px);display:grid;place-items:center;padding:24px 18px}.narrow{width:100%;max-width:480px;background:#fff;padding:34px}.narrow label{margin-top:16px}form .row{margin-top:20px}.err{background:#fdeceb;padding:12px 16px;border-radius:4px;max-width:none}.item{background:#fff;padding:22px;margin:14px 0}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.item .g{margin-top:14px}.tools{margin:20px 0 4px}nav.side a i{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;background:#12307e;color:#fff;border-radius:3px;padding:1px 8px}.tag{font-size:14px;font-weight:600;color:#ecd9b2;margin-right:auto;padding-left:16px;border-left:1px solid rgba(255,255,255,.35)}.wm{margin-right:0}@media(max-width:640px){td{overflow-wrap:anywhere}}.tiles small{display:block}@media(max-width:960px){.app:not(.pub) nav.side{display:grid}}@media(max-width:560px){.tag{padding-left:10px}}</style>
+<link rel="stylesheet" href="styles.css?v=14">
+<style>.gatebox{min-height:calc(100vh - 100px);display:grid;place-items:center;padding:24px 18px}.narrow{width:100%;max-width:480px;background:#fff;padding:34px}.narrow label{margin-top:16px}form .row{margin-top:20px}.err{background:#fdeceb;padding:12px 16px;border-radius:4px;max-width:none}.item{background:#fff;padding:20px 22px;margin:14px 0}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.item .g{margin-top:14px}
+nav.side{background:#0d1f4d;border:0;padding-top:12px}nav.side a{color:#dfe7fb}nav.side b{color:#9fb0dc;font-weight:500}nav.side a:hover{background:rgba(255,255,255,.08)}nav.side a[aria-current]{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 3px 0 #d9bd85}nav.side a i{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;background:#d9bd85;color:#0a1636;border-radius:3px;padding:1px 8px}
+.tag{font-size:14px;font-weight:600;color:#ecd9b2;margin-right:auto;padding-left:16px;border-left:1px solid rgba(255,255,255,.35)}.wm{margin-right:0}#mb{display:none}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #d5dcea}.hd h1{font-size:clamp(26px,2.5vw,34px)}.hd p{margin:4px 0 0;color:var(--mut)}.back{display:inline-block;font-size:14px;margin-bottom:6px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}.tools label{flex:0 1 220px}.tools .grow{flex:1 1 280px}.tools label>*{margin:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.acts{display:flex;gap:14px;white-space:nowrap}.acts button{background:none;border:0;padding:0;min-height:30px;color:#12307e;font-weight:600;font-size:14px;cursor:pointer}.acts button:hover{text-decoration:underline}.item .acts{margin-top:12px}
+.todo{padding:4px 20px}.todo a{display:flex;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.todo a:last-child{border:0}.todo a:hover span{text-decoration:underline}.todo b{min-width:34px;height:30px;padding:0 8px;display:grid;place-items:center;background:#eaf0fb;color:#12307e;border-radius:3px;font-variant-numeric:tabular-nums}.acc>.row{padding:14px 0;border-bottom:1px solid var(--line)}.acc>.row:first-child{padding-top:0}.acc>.row:last-child{border:0;padding-bottom:0}.acc .row>div{flex:1 1 220px}
+.flow3{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:0 0 20px;padding:0}.flow3 li{padding:8px 26px 8px 0;margin-right:14px;color:var(--mut);font-size:15px;border-bottom:2px solid #d5dcea;min-width:120px}.flow3 .d{border-color:#6d86bf;color:var(--ink)}.flow3 [aria-current]{border-color:#12307e;color:#0b1f56;font-weight:600}
+dialog{border:0;border-radius:4px;padding:28px;width:min(640px,calc(100vw - 32px));box-shadow:0 24px 70px rgba(7,15,43,.35);color:var(--ink)}dialog::backdrop{background:rgba(7,15,43,.55)}dialog h2{margin-bottom:12px}.full{grid-column:1/-1}.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
+@media(max-width:960px){#mb:not([hidden]){display:inline-flex}}@media(max-width:640px){td{overflow-wrap:anywhere}.acts{flex-wrap:wrap}.top{gap:8px}.tag{padding-left:10px}.wm img{height:30px}.top .b{padding:8px 12px;min-height:42px}}</style>
 </head><body>
 <div class="demo">Preview website. The platform is in development and no product is open for investment.</div>
-<header class="top"><a class="wm" href="index.html#home"><img src="logo-on-dark.png?v=12" width="240" height="44" alt="Swetark InvestorSphere, home"></a><span class="tag">Admin</span><button class="b gl" id="ref" hidden>Refresh</button><button class="b gl" id="out" hidden>Sign out</button></header>
+<header class="top"><a class="wm" href="index.html#home"><img src="logo-on-dark.png?v=12" width="240" height="44" alt="Swetark InvestorSphere, home"></a><span class="tag">Admin</span><button class="b gl" id="mb" aria-expanded="false" hidden>Menu</button><button class="b gl" id="ref" hidden>Refresh</button><button class="b gl" id="out" hidden>Sign out</button></header>
 <div class="app pub" id="app"><nav class="side" id="nav" aria-label="Admin"></nav><main id="main" tabindex="-1"><p style="padding:24px">Loading…</p></main></div>
+<dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=4"></script>
-<script src="admin.js?v=1"></script>
+<script src="reports.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body></html>
