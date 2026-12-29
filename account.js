@@ -9,7 +9,7 @@ const TYPE=['Investment enquiry','Meeting request','Report clarification','Docum
 const STATUS=['Received','Assigned','Under Review','Additional Information Required','Response Provided','Awaiting Investor Confirmation','Resolved','Escalated','Reopened','Closed'];
 const day=s=>new Date(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const opt=(a,v)=>a.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
-let view=location.hash=='#signup'?'up':'in',set={},user=null,tm;
+let view=location.hash=='#signup'?'up':location.hash=='#forgot'?'forgot':'in',set={},user=null,tm;
 const toast=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',5000)};
 const show=h=>{$('main').innerHTML=h;$('main').className=h.startsWith('<div class="auth"')?'full':''};
 const must=r=>{if(r.error)throw r.error;return r.data};
@@ -42,7 +42,7 @@ const render=async()=>{try{
 $('out').hidden=!user;if(view=='reset')return show(side(page.reset()));
 set=must(await db.from('app_settings').select('registration_open,privacy_version,require_two_step').single());
 if(!user)return show(side(page[view]()));
-const s=must(await db.from('staff').select('user_id').maybeSingle());await(s?team():investor())}catch(e){show(`<h1>This page could not load</h1><p>Please try again in a moment.</p><button class="b" data-v="${view}">Try again</button>`);console.error(e)}};
+const s=must(await db.from('staff').select('*').maybeSingle());if(s?.is_admin&&!next()){if(set.require_two_step){const l=must(await db.auth.mfa.getAuthenticatorAssuranceLevel());if(l.currentLevel!='aal2')return await mfa()}location.replace('admin');return}await(s?team():investor())}catch(e){show(`<h1>This page could not load</h1><p>Please try again in a moment.</p><button class="b" data-v="${view}">Try again</button>`);console.error(e)}};
 const home=()=>location.origin+location.pathname;
 const profile=()=>({full_name:$('nm').value.trim(),organisation:$('org').value.trim()||null,phone:$('ph').value.trim()||null,category:$('cat').value});
 const F={

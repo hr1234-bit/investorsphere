@@ -25,6 +25,8 @@ Preview website for Swetark InvestorSphere, the investor connectivity platform o
 
 - `index.html`, `app.js`: the website
 - `account.html`, `account.js`: sign-in and the team inbox
+- `admin.html`, `admin.js`: the admin portal at `/admin`. Only the account marked `is_admin` in the `staff` table gets in, and the database enforces it
+- `404.html`: page not found, and sends `/admin/` to the portal
 - `config.js`: Supabase address and publishable key (public by design; never add a secret key)
 - `styles.css`: the design
 - `logo-on-dark.png`, `logo-on-light.png`, `favicon.png`: logo versions
