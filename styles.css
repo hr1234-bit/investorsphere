@@ -155,3 +155,5 @@ body.site{background:#fff}.site main{max-width:none;padding:0;margin:0}.pnav{dis
 @media(max-width:960px){.site #mb{display:inline-flex;margin-left:auto}.pnav{display:none;order:9;width:100%;flex-direction:column}.pnav.open{display:flex}.site .top{flex-wrap:wrap}.split{grid-template-columns:minmax(0,1fr)}}
 .legal p:last-child{display:flex;flex-wrap:wrap;gap:4px 0}
 .two:not(.list) section>h2:not(:first-child){margin-top:26px}td.r{white-space:nowrap}dl+.b,dl+button{margin-top:14px}
+
+.orline{display:flex;align-items:center;gap:12px;margin:20px 0;color:#5b6680;font-size:14px}.orline:before,.orline:after{content:'';flex:1;height:1px;background:#d5dbe8}
