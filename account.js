@@ -45,7 +45,7 @@ $('out').hidden=!user;if(view=='reset')return show(side(page.reset()));
 set=must(await db.from('app_settings').select('*').single());
 if(!user)return show(side(page[view]()));
 if(await needCode())return await mfa();
-const s=must(await db.from('staff').select('*').maybeSingle());if((s?.is_admin||s?.role)&&!next()){if(set.require_two_step){const l=must(await db.auth.mfa.getAuthenticatorAssuranceLevel());if(l.currentLevel!='aal2')return await mfa()}location.replace('admin');return}await(s?team():investor())}catch(e){show(`<h1>This page could not load</h1><p>Please try again in a moment.</p><button class="b" data-v="${view}">Try again</button>`);console.error(e)}};
+const s=must(await db.from('staff').select('*').maybeSingle());if((s?.is_admin||s?.role)&&!next()){if(set.require_two_step){const l=must(await db.auth.mfa.getAuthenticatorAssuranceLevel());if(l.currentLevel!='aal2')return await mfa()}if(location.hash=='#two'){const l=must(await db.auth.mfa.getAuthenticatorAssuranceLevel());if(l.currentLevel!='aal2')return await mfa()}location.replace('admin');return}await(s?team():investor())}catch(e){show(`<h1>This page could not load</h1><p>Please try again in a moment.</p><button class="b" data-v="${view}">Try again</button>`);console.error(e)}};
 const home=()=>location.origin+location.pathname;
 const profile=()=>({full_name:$('nm').value.trim(),organisation:$('org').value.trim()||null,phone:$('ph').value.trim()||null,category:$('cat').value,kind:$('kind').value,country:$('co').value.trim()||null,city:$('ci').value.trim()||null,language:$('la').value||null,...($('rf')?{referral:$('rf').value||null}:{})});
 const F={
