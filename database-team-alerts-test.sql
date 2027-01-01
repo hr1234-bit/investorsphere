@@ -1,0 +1,27 @@
+do $t$ declare a uuid:=gen_random_uuid(); i uuid:=gen_random_uuid(); e uuid:=gen_random_uuid(); n int; ok int:=0; tot int:=0; bad text:=''; r bigint;
+begin
+ insert into auth.users(id,email,email_confirmed_at) values(a,'a@x.test',now()),(i,'i@x.test',now()),(e,'e@x.test',now());
+ insert into public.staff(user_id,is_admin) values(a,true); insert into public.staff(user_id,is_admin,role) values(e,false,'content');
+ update public.app_settings set team_alerts_on=true where id;
+ insert into public.profiles(id,full_name,category,privacy_version,email) values(i,'T','Large family office','x','x');
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a and category=13; if n=1 then ok:=ok+1; else bad:=bad||' [sign-up]'; end if;
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id in(e,i) and category>=13; if n=0 then ok:=ok+1; else bad:=bad||' [wrong person]'; end if;
+ insert into public.kyc_cases(user_id,status) values(i,'Submitted');
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a and category=17; if n=1 then ok:=ok+1; else bad:=bad||' [kyc]'; end if;
+ update public.kyc_cases set status='Verified' where user_id=i;
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a and category=17; if n=1 then ok:=ok+1; else bad:=bad||' [kyc decision sent]'; end if;
+ insert into public.requests(user_id,type,details) values(i,'Grievance','x') returning id into r;
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a and category=15; if n=1 then ok:=ok+1; else bad:=bad||' [grievance]'; end if;
+ insert into public.requests(user_id,type,details) select i,(select type from public.requests where id=r),'y'; 
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a and category=15; if n=1 then ok:=ok+1; else bad:=bad||' [repeated]'; end if;
+ tot:=tot+1; select count(*) into n from private.alerts_due() d join private.alert_queue q on q.id=d where q.user_id=a and q.category>=13; if n=3 then ok:=ok+1; else bad:=bad||' [due '||n||']'; end if;
+ update public.app_settings set team_alerts_on=false where id;
+ tot:=tot+1; select count(*) into n from private.alerts_due() d join private.alert_queue q on q.id=d where q.user_id=a and q.category>=13; if n=0 then ok:=ok+1; else bad:=bad||' [sent while off]'; end if;
+ delete from private.alert_queue where user_id=a; update public.kyc_cases set status='Submitted' where user_id=i;
+ tot:=tot+1; select count(*) into n from private.alert_queue where user_id=a; if n=0 then ok:=ok+1; else bad:=bad||' [queued while off]'; end if;
+ update public.app_settings set team_alerts_on=true where id; perform private.queue_team(14); delete from public.staff where user_id=a;
+ tot:=tot+1; select count(*) into n from private.alerts_due() d join private.alert_queue q on q.id=d where q.user_id=a; if n=0 then ok:=ok+1; else bad:=bad||' [former admin]'; end if;
+ set local role authenticated; perform set_config('request.jwt.claims',json_build_object('sub',i,'aal','aal1')::text,true);
+ tot:=tot+1; begin update public.app_settings set team_alerts_on=false where id; get diagnostics n=row_count; if n=0 then ok:=ok+1; else bad:=bad||' [investor switches]'; end if; exception when insufficient_privilege then ok:=ok+1; end;
+ tot:=tot+1; begin perform private.queue_team(13); bad:=bad||' [investor queues]'; exception when insufficient_privilege then ok:=ok+1; end;
+ reset role; raise exception 'TEST RESULT: % of % passed. Failures:%',ok,tot,coalesce(nullif(bad,''),' none'); end $t$;
