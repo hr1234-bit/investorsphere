@@ -1,0 +1,23 @@
+do $t$ declare a uuid:=gen_random_uuid(); i uuid:=gen_random_uuid(); r uuid:=gen_random_uuid(); n int; ok int:=0; tot int:=0; bad text:='';
+begin
+ insert into auth.users(id,email,email_confirmed_at) values(a,'a@x.test',now()),(i,'i@x.test',now()),(r,'r@x.test',now());
+ insert into public.staff(user_id,is_admin) values(a,true); insert into public.staff(user_id,is_admin,role) values(r,false,'content');
+ insert into public.profiles(id,full_name,category,privacy_version,email) values(i,'T','Large family office','x','x');
+ update public.app_settings set require_two_step=false where id;
+ set local role authenticated;
+ perform set_config('request.jwt.claims',json_build_object('sub',i,'aal','aal1')::text,true);
+ tot:=tot+1; begin insert into storage.objects(bucket_id,name) values('site','x.jpg'); bad:=bad||' [investor adds photo]'; exception when insufficient_privilege then ok:=ok+1; end;
+ tot:=tot+1; begin update public.app_settings set site_photos='{"gate": "00000000-0000-4000-8000-000000000001.jpg"}' where id; get diagnostics n=row_count; if n=0 then ok:=ok+1; else bad:=bad||' [investor sets photo]'; end if; exception when insufficient_privilege then ok:=ok+1; end;
+ perform set_config('request.jwt.claims',json_build_object('sub',r,'aal','aal1')::text,true);
+ tot:=tot+1; begin insert into storage.objects(bucket_id,name) values('site','x.jpg'); bad:=bad||' [editor adds photo]'; exception when insufficient_privilege then ok:=ok+1; end;
+ tot:=tot+1; begin insert into public.enterprises(name,invested,value,as_of) values('E',1,1,current_date); bad:=bad||' [editor adds enterprise]'; exception when insufficient_privilege then ok:=ok+1; end;
+ perform set_config('request.jwt.claims',json_build_object('sub',a,'aal','aal1')::text,true);
+ tot:=tot+1; begin insert into storage.objects(bucket_id,name) values('site','x.jpg'); ok:=ok+1; exception when insufficient_privilege then bad:=bad||' [admin cannot add photo]'; end;
+ tot:=tot+1; update public.app_settings set site_photos='{"gate": "00000000-0000-4000-8000-000000000001.jpg", "sea": "00000000-0000-4000-8000-000000000002.jpg"}' where id; get diagnostics n=row_count; if n=1 then ok:=ok+1; else bad:=bad||' [admin cannot set photo]'; end if;
+ tot:=tot+1; begin update public.app_settings set site_photos='{"gate": "x.jpg\") url(evil"}' where id; bad:=bad||' [bad name]'; exception when others then ok:=ok+1; end;
+ tot:=tot+1; begin update public.app_settings set site_photos='{"other": "00000000-0000-4000-8000-000000000001.jpg"}' where id; bad:=bad||' [bad place]'; exception when check_violation then ok:=ok+1; end;
+ tot:=tot+1; insert into public.enterprises(name,invested,value,as_of) values('E1',1,1,current_date),('E2',2,2,current_date); select count(*) into n from public.enterprises where name in('E1','E2') and not published; if n=2 then ok:=ok+1; else bad:=bad||' [several drafts]'; end if;
+ tot:=tot+1; update public.enterprises set published=true where name in('E1','E2'); get diagnostics n=row_count; if n=2 then ok:=ok+1; else bad:=bad||' [publish together]'; end if;
+ reset role;
+ tot:=tot+1; select count(*) into n from storage.buckets where id in('kyc','documents') and public; if n=0 then ok:=ok+1; else bad:=bad||' [private files public]'; end if;
+ reset role; raise exception 'TEST RESULT: % of % passed. Failures:%',ok,tot,coalesce(nullif(bad,''),' none'); end $t$;

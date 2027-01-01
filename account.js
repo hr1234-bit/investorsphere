@@ -4,6 +4,7 @@
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const invited=/[#&]type=invite(&|$)/.test(location.hash);
 const db=supabase.createClient(CONFIG.url,CONFIG.key,{auth:{storage:sessionStorage}});
+{const ph=()=>document.documentElement.style.setProperty('--sidep',`url("${RPT.photo('tower',1300)}")`);ph();RPT.photosReady.then(ch=>ch&&ph())}
 const CAT=['Global fund house','Domestic institutional investor','Large family office','Regional Investment Partner','Eligible individual investor','Eligible organisation','Founding group investment participant'];
 const TYPE=['Investment enquiry','Meeting request','Callback request','Report clarification','Documentation','Liquidity or exit information','Technical support','Account recovery','Grievance'];
 const LANG=['','English','Hindi','Gujarati','Marathi','Other'],REF=['','Swetark website','Personal introduction','Event','Social media','Other'];

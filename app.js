@@ -58,9 +58,8 @@ const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const PI={mission:'fund',cic:'group',domestic:'chart',global:'globe',protect:'shield',earn:'coin'};
 const PP={mission:'work',cic:'tower',domestic:'sea',global:'city',protect:'bank',earn:'sign'};
 const prodList=()=>`<div class="g prod" style="--w:300px">${PR.map(p=>`<a class="card lift" href="#product-${p.k}"><img src="${pic(PP[p.k],640)}" alt="" loading="lazy" width="640" height="300"><h3>${p.n}</h3><p>${p.d}</p><small><span>${p.s}</span><b>Read more</b></small></a>`).join('')}</div>`;
-/* Photographs: Unsplash licence, free for commercial use, served by Unsplash. */
-const PH={tower:'1486406146926-c627a92ad1ab',gate:'1529253355930-ddbe423a2ac7',sign:'1450101499163-c8848c66ca85',room:'1497366811353-6870744d04b2',sea:'1569758267239-d08deb78bb1a',work:'1741591648799-0c2f76236793',city:'1477959858617-67f85cf4f1df',bank:'1541354329998-f4d9a9f9297f'};
-const pic=(k,w)=>`https://images.unsplash.com/photo-${PH[k]}?auto=format&fit=crop&w=${w}&q=72`;
+const pic=(k,w)=>RPT.photo(k,w);
+RPT.photosReady.then(ch=>{if(ch)document.querySelectorAll('.pic[data-r]').forEach(p=>{const m=new Image;m.onload=()=>p.style.backgroundImage=`url("${m.src}")`;m.src=pic(p.dataset.p,1300)})});
 const cta=()=>ME?'<a class="b g1" href="#portfolio">Go to your dashboard</a><button class="b gl" data-do="starttour">Guided tour</button>':'<a class="b g1" href="account.html#signup">Open an account</a><a class="b gl" href="account.html#signin">Sign in</a>';
 const row=(t,d,h)=>`<${h?`a href="${h}"`:'div'} class="it"><b>${t}</b><small>${d}</small></${h?'a':'div'}>`;
 const SL=[

@@ -1,7 +1,6 @@
 /* Public pages: about, strategies, ecosystem, why, knowledge, contact and privacy. */
 {
 const $=i=>document.getElementById(i),{esc,KNOW,PROG}=RPT,db=supabase.createClient(CONFIG.url,CONFIG.key,{auth:{storage:sessionStorage}}),must=r=>{if(r.error)throw r.error;return r.data};
-const PH={tower:'1486406146926-c627a92ad1ab',sign:'1450101499163-c8848c66ca85',room:'1497366811353-6870744d04b2',sea:'1569758267239-d08deb78bb1a',work:'1741591648799-0c2f76236793',bank:'1541354329998-f4d9a9f9297f',gate:'1529253355930-ddbe423a2ac7'};
 const NAV=[['about','About us'],['investment-strategies','Strategies'],['ecosystem','Our ecosystem'],['why-investorsphere','Why InvestorSphere'],['knowledge','Knowledge'],['contact','Contact']];
 const two=a=>`<div class="duo">${a.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`,cta='<div class="row"><a class="b" href="register">Register interest</a><a class="b s" href="login">Investor login</a></div>';
 const P={
@@ -15,7 +14,8 @@ privacy:['tower','Privacy','How this website handles information.',()=>'<div id=
 const k=document.body.dataset.page,p=P[k];
 document.title=p[1]+', Swetark InvestorSphere';
 $('nav').innerHTML=NAV.map(([h,l])=>`<a href="${h}"${h==k?' aria-current="page"':''}>${l}</a>`).join('');
-$('main').innerHTML=`<header class="hero" style="--ph:url('https://images.unsplash.com/photo-${PH[p[0]]}?auto=format&fit=crop&w=1800&q=72')"><div><h1>${p[1]}</h1><p>${p[2]}</p></div></header><div class="body">${p[3]()}</div>`;
+$('main').innerHTML=`<header class="hero" style="--ph:url('${RPT.photo(p[0],1800)}')"><div><h1>${p[1]}</h1><p>${p[2]}</p></div></header><div class="body">${p[3]()}</div>`;
+RPT.photosReady.then(ch=>{if(ch)document.querySelector('.hero').style.setProperty('--ph',`url('${RPT.photo(p[0],1800)}')`)});
 $('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const fill={
 'investment-strategies':async()=>{const a=must(await db.from('products').select('code,ref,seq,name,lifecycle').order('seq'));$('life').innerHTML=RPT.tb(['Reference','Product','Stage'],a.map(x=>[esc(x.ref),esc(x.name),x.lifecycle?esc(x.lifecycle):'To be confirmed by Swetark']))},
