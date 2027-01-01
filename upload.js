@@ -33,7 +33,7 @@ const col=n=>{let s='';for(;n;n=(n-1)/26|0)s=String.fromCharCode(65+(n-1)%26)+s;
 const OWN=['Investor valuations','Investor cash flows'];
 const book=async(full,only,keep)=>{const scope=s=>!only?full||!OWN.includes(s.n):only=='investors'?OWN.includes(s.n):s.n==only||SH.find(x=>x.n==only)?.r&&s.n=='Enterprises';const X=await excel(),wb=new X.Workbook(),hd={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C2050'}},rm=wb.addWorksheet('Read me'),ss=mine().filter(scope).map(s=>[s,wb.addWorksheet(s.n,{views:[{state:'frozen',ySplit:1}]})]),ls=wb.addWorksheet('Lists',{state:'hidden'});let lc=0;
 const list=a=>{if(!a.length)return null;lc++;a.forEach((x,i)=>ls.getCell(i+1,lc).value=x);return `Lists!$${col(lc)}$1:$${col(lc)}$${a.length}`};
-const L={ent:list(D().enterprises.map(x=>x.name)),inv:list(D().p.filter(p=>D().acc.some(a=>a.user_id==p.id&&a.active)).map(p=>p.email))};
+const L={ent:list(D().enterprises.map(x=>x.name)),inv:ss.some(x=>OWN.includes(x[0].n))?list(D().p.filter(p=>D().acc.some(a=>a.user_id==p.id&&a.active)).map(p=>p.email)):null};
 rm.columns=[{width:26},{width:34},{width:70}];
 const say=(...r)=>{const w=rm.addRow(r);w.alignment={vertical:'top',wrapText:true};return w};
 say(full?'InvestorSphere records':'InvestorSphere upload template').font={bold:true,size:16};
